@@ -64,10 +64,6 @@ sites:
       globalpingOptions:
           location: "Europe"
 
-# line chart of each service page: grey, like the home page graphs, in both themes
-graphBackgroundColor: "rgba(148, 163, 184, 0.35)"
-graphBorderColor: "#94a3b8"
-
 status-website:
     name: Wattnet | Status
     logoUrl: https://raw.githubusercontent.com/wattnet/wattnet-status/master/assets/wattnet-logo.png
@@ -108,16 +104,11 @@ status-website:
         h1 { font-size: 1.75rem; }
         h3, h4, nav { font-weight: 500; }
         h4 { font-weight: 800; }
-        /* the graphs are teal images set as the card background: use them only as a mask and fill it with grey */
-        article.graph { background-image: none !important; }
-        article.graph::before { content: ''; position: absolute; inset: 0; background: #c1ccda; -webkit-mask: var(--background) right center / contain no-repeat; mask: var(--background) right center / contain no-repeat; pointer-events: none; }
-        @media (prefers-color-scheme: dark) { article.graph::before { background: rgb(255 255 255 / 23%); } }
         /* navbar: Status, Website, Dashboard, Docs, GitHub; show only what fits */
         nav ul a { padding-left: 1rem !important; padding-right: 1rem !important; }
         @media (max-width: 799px) { nav ul li:nth-child(1), nav ul li:nth-child(5) { display: none; } }
         @media (max-width: 639px) { nav ul li:nth-child(2) { display: none; } }
         @media (max-width: 379px) { nav ul li:nth-child(3) { display: none; } }
-        .wn-copyright { text-align: center; opacity: 0.75; margin: 0.25rem 1rem 0; font-size: 0.875rem; }
         .submit-button { background: #94ce24; color: #000000; }
         @media (max-width: 640px) { body .container { padding: 0 1rem; } nav ul a { padding-left: 0.5rem !important; padding-right: 0.5rem !important; } nav .logo { margin-right: 0.5rem !important; } }
         /* header: same lockup as developers.wattnet.eu (the icon file has wider margins than the portal one, hence 2.375rem) */
@@ -127,8 +118,6 @@ status-website:
         nav .logo div::after { content: 'status'; margin-left: 0.8125rem; padding-left: 0.625rem; border-left: 1px solid #cbd5e1; color: #64748b; font-size: 1.125rem; line-height: 1.75rem; font-weight: 400; }
         @media (prefers-color-scheme: dark) { nav .logo div::after { border-left-color: #334155; color: #94a3b8; } }
         @media (max-width: 639px) { nav .logo div::after { margin-left: 0.625rem; padding-left: 0.5rem; font-size: 1rem; } }
-    customFootHtml: |
-        <p class="wn-copyright">&copy; 2026 Spanish National Research Council (CSIC). All rights reserved. &middot; <a href="https://wattnet.eu/terms">Terms</a></p>
     metaDescription: "Real-time status of Wattnet's online services and data sources availability."
     introTitle: >
         Wattnet service status
@@ -145,6 +134,9 @@ status-website:
           href: https://docs.wattnet.eu
         - title: GitHub
           href: https://github.com/wattnet/wattnet-status
+# footer of the status page (the deployed template does not render customFootHtml)
+i18n:
+    footer: "© 2026 Spanish National Research Council (CSIC). All rights reserved. · [Terms](https://wattnet.eu/terms)<br>This page is [open source]($REPO), powered by [Upptime](https://upptime.js.org)"
 delay-between-runs: 5
 assignees:
     - jaimeib
