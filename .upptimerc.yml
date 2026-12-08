@@ -4,56 +4,69 @@ repo: wattnet-status
 sites:
     # --- Public-facing / user experience ---
     - name: Wattnet Website
+      icon: https://wattnet.eu/favicon.ico
       url: https://wattnet.eu
 
     - name: Authentication Service
+      icon: https://wattnet.eu/favicon.ico
       url: https://auth.wattnet.eu
-      icon: https://www.google.com/s2/favicons?domain=wattnet.eu&sz=64
 
     - name: API Gateway
+      icon: https://wattnet.eu/favicon.ico
       url: https://api.wattnet.eu/v1/docs
 
     - name: MCP Server
+      icon: https://wattnet.eu/favicon.ico
       url: https://mcp.wattnet.eu/mcp
-      icon: https://www.google.com/s2/favicons?domain=wattnet.eu&sz=64
       expectedStatusCodes:
           - 405 # the endpoint only takes POST with a token; a 405 to a GET confirms the server is alive and responding normally
 
     - name: Web Dashboard
+      icon: https://wattnet.eu/favicon.ico
       url: https://dashboard.wattnet.eu
 
     - name: Developer Portal
+      icon: https://wattnet.eu/favicon.ico
       url: https://developers.wattnet.eu
 
     - name: Documentation
+      icon: https://wattnet.eu/favicon.ico
       url: https://docs.wattnet.eu
 
     # --- Monitoring / analytics ---
     - name: Grafana
+      icon: https://wattnet.eu/favicon.ico
       url: https://grafana.wattnet.eu
 
     - name: Management Console
+      icon: https://wattnet.eu/favicon.ico
       url: https://console.wattnet.eu
 
     - name: Analytics
+      icon: https://wattnet.eu/favicon.ico
       url: https://analytics.wattnet.eu
 
     # --- Datasources (public info, open source project) ---
     - name: ENTSO-E Transparency Platform
+      icon: https://www.entsoe.eu/favicon.ico
       url: https://web-api.tp.entsoe.eu/api
       expectedStatusCodes:
           - 401 # requires a token; a 401 confirms the service is alive and responding normally
-      icon: https://www.google.com/s2/favicons?domain=entsoe.eu&sz=64
 
     - name: Elexon Insights Solution
+      icon: https://bmrs.elexon.co.uk/favicon.ico
       url: https://data.elexon.co.uk/bmrs/api/v1/datasets/FREQ
-      icon: https://www.google.com/s2/favicons?domain=elexon.co.uk&sz=64
 
     - name: EPIAS Transparency Platform
+      icon: https://seffaflik.epias.com.tr/favicon.ico
       url: https://seffaflik.epias.com.tr/electricity-service/technical/tr/index.html
       type: globalping
       globalpingOptions:
           location: "Europe"
+
+# line chart of each service page: grey, like the home page graphs, in both themes
+graphBackgroundColor: "rgba(148, 163, 184, 0.35)"
+graphBorderColor: "#94a3b8"
 
 status-website:
     name: Wattnet | Status
@@ -67,14 +80,69 @@ status-website:
           window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
           plausible.init()
         </script>
+    # GitHub allows 60 anonymous API calls per hour and IP: cache incidents for 10 minutes (default 2)
+    productionCacheTime: 600000
+    css: |
+        /* Wattnet tokens: wattnet-brand/ui/tokens.css */
+        @font-face { font-family: 'Red Hat Display'; font-weight: 400; font-display: swap; src: url('https://wattnet.eu/fonts/red-hat-display-latin.woff2') format('woff2'); }
+        @font-face { font-family: 'Red Hat Display'; font-weight: 500; font-display: swap; src: url('https://wattnet.eu/fonts/red-hat-display-latin.woff2') format('woff2'); }
+        @font-face { font-family: 'Red Hat Display'; font-weight: 800; font-display: swap; src: url('https://wattnet.eu/fonts/red-hat-display-latin.woff2') format('woff2'); }
+        :root {
+          --body-background-color: #ffffff; --body-text-color: #0f172a;
+          --card-background-color: #f8fafc; --card-border-color: #e2e8f0;
+          --nav-background-color: #ffffff; --nav-border-bottom-color: #e2e8f0; --nav-current-border-bottom-color: #94ce24;
+          --up-border-left-color: #94ce24; --degraded-border-left-color: #b45309; --down-border-left-color: #dc2626; --down-background-color: #fee2e2;
+          --tag-color: #000000; --tag-up-background-color: #94ce24; --tag-down-background-color: #f87171; --tag-degraded-background-color: #f59e0b;
+          --error-button-border-color: #94ce24; --error-button-background-color: #94ce24; --error-button-color: #000000;
+        }
+        @media (prefers-color-scheme: dark) {
+          :root {
+            --body-background-color: #020617; --body-text-color: #f1f5f9;
+            --card-background-color: #0f172a; --card-border-color: rgb(255 255 255 / 12%);
+            --nav-background-color: #020617; --nav-border-bottom-color: rgb(255 255 255 / 12%);
+            --degraded-border-left-color: #f59e0b; --down-border-left-color: #f87171; --down-background-color: #450a0a;
+          }
+        }
+        body { font-family: 'Red Hat Display', system-ui, sans-serif; font-weight: 500; }
+        h1, h2 { font-weight: 800; }
+        h1 { font-size: 1.75rem; }
+        h3, h4, nav { font-weight: 500; }
+        h4 { font-weight: 800; }
+        /* the graphs are teal images set as the card background: use them only as a mask and fill it with grey */
+        article.graph { background-image: none !important; }
+        article.graph::before { content: ''; position: absolute; inset: 0; background: #c1ccda; -webkit-mask: var(--background) right center / contain no-repeat; mask: var(--background) right center / contain no-repeat; pointer-events: none; }
+        @media (prefers-color-scheme: dark) { article.graph::before { background: rgb(255 255 255 / 23%); } }
+        /* navbar: Status, Website, Dashboard, Docs, GitHub; show only what fits */
+        nav ul a { padding-left: 1rem !important; padding-right: 1rem !important; }
+        @media (max-width: 799px) { nav ul li:nth-child(1), nav ul li:nth-child(5) { display: none; } }
+        @media (max-width: 639px) { nav ul li:nth-child(2) { display: none; } }
+        @media (max-width: 379px) { nav ul li:nth-child(3) { display: none; } }
+        .wn-copyright { text-align: center; opacity: 0.75; margin: 0.25rem 1rem 0; font-size: 0.875rem; }
+        .submit-button { background: #94ce24; color: #000000; }
+        @media (max-width: 640px) { body .container { padding: 0 1rem; } nav ul a { padding-left: 0.5rem !important; padding-right: 0.5rem !important; } nav .logo { margin-right: 0.5rem !important; } }
+        /* header: same lockup as developers.wattnet.eu (the icon file has wider margins than the portal one, hence 2.375rem) */
+        nav .logo img { height: 2.375rem !important; margin-right: 0.5rem !important; }
+        nav .logo div { display: flex; align-items: center; font-size: 0; }
+        nav .logo div::before { content: 'wattnet'; font-size: 1.5rem; line-height: 2rem; font-weight: 800; }
+        nav .logo div::after { content: 'status'; margin-left: 0.8125rem; padding-left: 0.625rem; border-left: 1px solid #cbd5e1; color: #64748b; font-size: 1.125rem; line-height: 1.75rem; font-weight: 400; }
+        @media (prefers-color-scheme: dark) { nav .logo div::after { border-left-color: #334155; color: #94a3b8; } }
+        @media (max-width: 639px) { nav .logo div::after { margin-left: 0.625rem; padding-left: 0.5rem; font-size: 1rem; } }
+    customFootHtml: |
+        <p class="wn-copyright">&copy; 2026 Spanish National Research Council (CSIC). All rights reserved. &middot; <a href="https://wattnet.eu/terms">Terms</a></p>
     metaDescription: "Real-time status of Wattnet's online services and data sources availability."
     introTitle: >
-        Tracking Europe's electricity footprint, in real time.
+        Wattnet service status
     introMessage: >
         Real-time status of Wattnet's online services and data sources availability.
     navbar:
         - title: Status
           href: /
+        - title: Website
+          href: https://wattnet.eu
+        - title: Dashboard
+          href: https://dashboard.wattnet.eu
+        - title: Docs
+          href: https://docs.wattnet.eu
         - title: GitHub
           href: https://github.com/wattnet/wattnet-status
 delay-between-runs: 5
